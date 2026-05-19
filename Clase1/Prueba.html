@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guía completa de HTML5 en español: estructura, etiquetas semánticas, formularios, accesibilidad, SEO y buenas prácticas.">
+    <title>Prueba - Guía Completa HTML5</title>
+    <style>
+        :root {
+            --bg: #f4f0ea;
+            --paper: #fffaf4;
+            --ink: #1f1d1a;
+            --muted: #665f56;
+            --accent: #d76b39;
+            --accent-dark: #9f4520;
+            --line: #d9cdbf;
+            --code-bg: #2a231d;
+            --code-ink: #f8efe6;
+            --ok: #2f7d42;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 10%, #ffd7c5 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, #ffe9c7 0%, transparent 35%),
+                radial-gradient(circle at 70% 90%, #ffc3b6 0%, transparent 30%),
+                var(--bg);
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            width: min(1100px, 94vw);
+            margin: 2rem auto 3rem;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(31, 29, 26, 0.12);
+        }
+
+        header.hero {
+            padding: 2.4rem 1.2rem 2rem;
+            background: linear-gradient(135deg, #1f1d1a, #3a3129);
+            color: #fffdf8;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0 0 0.7rem;
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            letter-spacing: 0.03em;
+        }
+
+        .hero p {
+            margin: 0 auto;
+            max-width: 75ch;
+            color: #f4dfcf;
+        }
+
+        nav {
+            background: #f9efe4;
+            border-top: 1px solid #5b4f43;
+            border-bottom: 1px solid var(--line);
+            padding: 0.9rem 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--accent-dark);
+            border: 1px solid #e9cdb8;
+            border-radius: 999px;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.95rem;
+            background: #fff;
+            transition: 0.2s ease;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            background: #ffe4d3;
+            border-color: #d68a62;
+            outline: none;
+        }
+
+        main {
+            padding: 1.4rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        section {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1rem;
+            background: #fff;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2e2721;
+            border-left: 6px solid var(--accent);
+            padding-left: 0.55rem;
+        }
+
+        h3 {
+            margin-bottom: 0.35rem;
+            color: #4c3a2c;
+        }
+
+        ul,
+        ol {
+            padding-left: 1.2rem;
+        }
+
+        code {
+            font-family: "Cascadia Code", Consolas, monospace;
+            font-size: 0.95em;
+            background: #f8ede4;
+            padding: 0.08rem 0.3rem;
+            border-radius: 6px;
+        }
+
+        pre {
+            margin: 0.75rem 0;
+            padding: 0.9rem;
+            border-radius: 10px;
+            background: var(--code-bg);
+            color: var(--code-ink);
+            overflow-x: auto;
+            border: 1px solid #473b31;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.6rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #d7cabc;
+            padding: 0.45rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #fbe8d8;
+        }
+
+        .badge-ok {
+            display: inline-block;
+            color: #fff;
+            background: var(--ok);
+            border-radius: 999px;
+            padding: 0.1rem 0.55rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .note {
+            border-left: 4px solid #d68942;
+            background: #fff5e9;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            background: #fff6ee;
+            padding: 1rem 1.2rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 720px) {
+            main {
+                padding: 0.9rem;
+            }
+
+            section {
+                padding: 0.8rem;
+            }
+
+            th,
+            td {
+                font-size: 0.92rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="hero">
+            <h1>HTML5: Todo lo Esencial en Una Sola Guía</h1>
+            <p>
+                Documento de estudio práctico para que sepas qué aprender, qué usar en proyectos reales
+                y qué evitar al construir páginas modernas.
+            </p>
+        </header>
+
+        <nav aria-label="Secciones de la guía">
+            <ul>
+                <li><a href="#base">Base del Documento</a></li>
+                <li><a href="#semantica">Semántica</a></li>
+                <li><a href="#texto">Texto y Estructura</a></li>
+                <li><a href="#enlaces">Enlaces y Medios</a></li>
+                <li><a href="#tablas">Tablas</a></li>
+                <li><a href="#formularios">Formularios</a></li>
+                <li><a href="#a11y">Accesibilidad</a></li>
+                <li><a href="#seo">SEO</a></li>
+                <li><a href="#api">APIs HTML5</a></li>
+                <li><a href="#checklist">Checklist</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="base">
+                <h2>1) Base de un Documento HTML5</h2>
+                <p>
+                    La estructura mínima correcta incluye <code>&lt;!DOCTYPE html&gt;</code>,
+                    <code>&lt;html lang="es"&gt;</code>, <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code>.
+                </p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mi Página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  Contenido visible
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p class="note">
+                    Consejo: define siempre el atributo <code>lang</code> para lectores de pantalla y motores de búsqueda.
+                </p>
+            </section>
+
+            <section id="semantica">
+                <h2>2) Etiquetas Semánticas Clave</h2>
+                <p>
+                    HTML5 introdujo etiquetas que describen el significado del contenido, no solo su apariencia.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etiqueta</th>
+                            <th>Uso correcto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>&lt;header&gt;</code></td><td>Cabecera de página o de sección.</td></tr>
+                        <tr><td><code>&lt;nav&gt;</code></td><td>Bloques de navegación principal.</td></tr>
+                        <tr><td><code>&lt;main&gt;</code></td><td>Contenido principal (solo uno por página).</td></tr>
+                        <tr><td><code>&lt;section&gt;</code></td><td>Bloque temático con encabezado.</td></tr>
+                        <tr><td><code>&lt;article&gt;</code></td><td>Contenido independiente (post, noticia).</td></tr>
+                        <tr><td><code>&lt;aside&gt;</code></td><td>Información complementaria.</td></tr>
+                        <tr><td><code>&lt;footer&gt;</code></td><td>Pie de página o de sección.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="texto">
+                <h2>3) Texto y Estructura del Contenido</h2>
+                <h3>Encabezados</h3>
+                <p>Usa <code>h1</code> a <code>h6</code> respetando jerarquía lógica.</p>
+                <h3>Párrafos y énfasis</h3>
+                <p>
+                    Usa <code>&lt;p&gt;</code> para párrafos, <code>&lt;strong&gt;</code> para importancia y
+                    <code>&lt;em&gt;</code> para énfasis.
+                </p>
+                <h3>Listas</h3>
+                <ul>
+                    <li><code>&lt;ul&gt;</code>: lista sin orden</li>
+                    <li><code>&lt;ol&gt;</code>: lista ordenada</li>
+                    <li><code>&lt;dl&gt;</code>: lista de definiciones</li>
+                </ul>
+                <h3>Citas y código</h3>
+                <p>
+                    <code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;cite&gt;</code>,
+                    <code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;kbd&gt;</code>.
+                </p>
+            </section>
+
+            <section id="enlaces">
+                <h2>4) Enlaces, Imágenes, Audio y Video</h2>
+                <h3>Enlaces</h3>
+                <pre><code>&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer"&gt;
+  Ver MDN
+&lt;/a&gt;</code></pre>
+                <h3>Imágenes</h3>
+                <pre><code>&lt;img src="foto.jpg" alt="Descripción clara de la imagen" loading="lazy"&gt;</code></pre>
+                <h3>Figura con leyenda</h3>
+                <pre><code>&lt;figure&gt;
+  &lt;img src="grafico.png" alt="Gráfico de ventas del trimestre"&gt;
+  &lt;figcaption&gt;Ventas Q1 2026&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                <h3>Audio y video</h3>
+                <pre><code>&lt;video controls width="320"&gt;
+  &lt;source src="demo.mp4" type="video/mp4"&gt;
+  Tu navegador no soporta video.
+&lt;/video&gt;</code></pre>
+            </section>
+
+            <section id="tablas">
+                <h2>5) Tablas Bien Construidas</h2>
+                <p>
+                    Una tabla HTML no es para maquetar, es para datos tabulares.
+                    Usa <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>,
+                    <code>&lt;tfoot&gt;</code> y cabeceras <code>&lt;th scope="col|row"&gt;</code>.
+                </p>
+            </section>
+
+            <section id="formularios">
+                <h2>6) Formularios HTML5 (Muy Importante)</h2>
+                <p>
+                    Cada control debe tener su <code>&lt;label&gt;</code> asociado. Aprovecha validación nativa.
+                </p>
+                <pre><code>&lt;form action="/registro" method="post" autocomplete="on"&gt;
+  &lt;label for="email"&gt;Correo&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;label for="edad"&gt;Edad&lt;/label&gt;
+  &lt;input id="edad" name="edad" type="number" min="1" max="120"&gt;
+
+  &lt;label for="fecha"&gt;Fecha&lt;/label&gt;
+  &lt;input id="fecha" name="fecha" type="date"&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <h3>Tipos de input que debes conocer</h3>
+                <p>
+                    <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>,
+                    <code>date</code>, <code>time</code>, <code>url</code>, <code>tel</code>,
+                    <code>search</code>, <code>file</code>, <code>range</code>, <code>color</code>,
+                    <code>checkbox</code>, <code>radio</code>, <code>hidden</code>, <code>submit</code>.
+                </p>
+            </section>
+
+            <section id="a11y">
+                <h2>7) Accesibilidad (A11y) que Debes Aplicar</h2>
+                <ul>
+                    <li>Incluye <code>alt</code> útil en imágenes.</li>
+                    <li>Asocia <code>label</code> con <code>input</code> mediante <code>for</code>/<code>id</code>.</li>
+                    <li>Mantén contraste suficiente entre texto y fondo.</li>
+                    <li>Usa HTML semántico antes que abusar de <code>div</code>.</li>
+                    <li>Agrega <code>aria-label</code> o <code>aria-labelledby</code> solo cuando sea necesario.</li>
+                    <li>Permite navegación con teclado y foco visible.</li>
+                </ul>
+                <p><span class="badge-ok">Clave</span> HTML bien semántico = mejor accesibilidad casi gratis.</p>
+            </section>
+
+            <section id="seo">
+                <h2>8) SEO Básico con HTML5</h2>
+                <ul>
+                    <li>Título único y descriptivo con <code>&lt;title&gt;</code>.</li>
+                    <li><code>meta description</code> clara y breve.</li>
+                    <li>Un solo <code>h1</code> principal.</li>
+                    <li>Jerarquía correcta de encabezados.</li>
+                    <li>Contenido semántico y enlaces significativos.</li>
+                </ul>
+            </section>
+
+            <section id="api">
+                <h2>9) APIs y Características Modernas de HTML5</h2>
+                <p>Debes saber que existen y para qué sirven:</p>
+                <ol>
+                    <li><strong>Canvas</strong>: dibujo 2D con JavaScript.</li>
+                    <li><strong>SVG</strong>: gráficos vectoriales.</li>
+                    <li><strong>Geolocalización</strong>: ubicación del usuario (con permiso).</li>
+                    <li><strong>Web Storage</strong>: <code>localStorage</code> y <code>sessionStorage</code>.</li>
+                    <li><strong>Drag and Drop</strong>: arrastrar y soltar elementos.</li>
+                    <li><strong>History API</strong>: navegación sin recargar.</li>
+                </ol>
+            </section>
+
+            <section id="checklist">
+                <h2>10) Checklist Rápido de Dominio HTML5</h2>
+                <ul>
+                    <li>Estructura base del documento sin errores.</li>
+                    <li>Uso correcto de etiquetas semánticas principales.</li>
+                    <li>Formularios con validación nativa y etiquetas asociadas.</li>
+                    <li>Imágenes accesibles con <code>alt</code>.</li>
+                    <li>Tablas correctamente estructuradas.</li>
+                    <li>Metadatos mínimos para SEO.</li>
+                    <li>Contenido organizado y legible en móvil y escritorio.</li>
+                </ul>
+                <p class="note">
+                    Si cumples esta lista, ya tienes una base sólida para avanzar a CSS y JavaScript con buenas prácticas.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            Guía creada para estudio de HTML5. Puedes ampliar cada sección con ejercicios prácticos y mini proyectos.
+        </footer>
+    </div>
+</body>
+</html>
